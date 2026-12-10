@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     description: "Pallet sourcing, recycling, and managed supply programs.",
     siteName: "A3 Pallet",
   },
+  other: {
+    "business-profile-verification": "SIy5-4ATOu2-GfLYPp8kN7o3K0Ohdths4wPMINbVbv4",
+  },
 };
 
 const jsonLd = {
