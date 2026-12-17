@@ -56,7 +56,6 @@ export function SignupForm() {
                     email: form.get('email'),
                     phone: form.get('phone'),
                     company: form.get('company') || '',
-                    employer: form.get('employer'),
                     password: form.get('password'),
                     payoutMethod,
                     payoutDetails: form.get('payoutDetails') || '',
@@ -95,8 +94,7 @@ export function SignupForm() {
             <fieldset className="grid gap-4 sm:grid-cols-2">
                 <legend className="font-semibold mb-2 sm:col-span-2">Your details</legend>
                 <Field id="name" label="Full legal name (as on your W-9)" required />
-                <Field id="company" label="Your business name (optional)" />
-                <Field id="employer" label="Current employer (or &quot;Self-employed&quot;)" required />
+                <Field id="company" label="Business name (optional)" />
                 <Field id="email" label="Email" type="email" required autoComplete="email" />
                 <Field id="phone" label="Phone" type="tel" required autoComplete="tel" />
                 <Field id="password" label="Password (8+ characters)" type="password" required minLength={8} autoComplete="new-password" />

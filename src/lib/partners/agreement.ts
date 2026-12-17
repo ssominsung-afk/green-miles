@@ -25,7 +25,7 @@ export const AGREEMENT_SECTIONS: { heading: string; body: string }[] = [
     },
     {
         heading: "5. Conflicts of interest",
-        body: "No commission is earned on orders from (a) your current employer or any company you work for or represent as an employee, officer or purchasing agent, or (b) a company owned or controlled by you or a member of your family, unless that company has agreed in writing, signed by an authorized officer other than you, that you may receive commission from A3 Pallet. You must list your current employer when you sign up and tell A3 Pallet promptly if it changes. You may not offer or pass any part of your commission to a customer's employee. If A3 Pallet learns an order falls under this section, the commission is not owed and any amount already paid must be returned.",
+        body: "No commission is earned on orders from (a) your current employer or any company you work for or represent as an employee, officer or purchasing agent, or (b) a company owned or controlled by you or a member of your family, unless that company has agreed in writing, signed by an authorized officer other than you, that you may receive commission from A3 Pallet. You may not offer or pass any part of your commission to a customer's employee. If A3 Pallet learns an order falls under this section, the commission is not owed and any amount already paid must be returned.",
     },
     {
         heading: "6. Required documents",
