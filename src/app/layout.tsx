@@ -6,6 +6,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import GTMClickTracker from "@/components/analytics/GTMClickTracker";
+import PartnerRefTracker from "@/components/analytics/PartnerRefTracker";
 
 const inter = Inter({ subsets: ["latin"] });
 const GA_MEASUREMENT_ID = "G-EESKP784Z0";
@@ -110,6 +111,7 @@ export default function RootLayout({
 
         <div className="flex min-h-screen flex-col">
           <GTMClickTracker />
+          <PartnerRefTracker />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
