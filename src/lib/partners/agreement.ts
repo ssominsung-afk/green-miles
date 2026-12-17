@@ -2,7 +2,7 @@
 // the version each partner accepted is stored on the Partners tab.
 // NOTE: draft terms — have them reviewed before relying on them.
 
-export const AGREEMENT_VERSION = "2026-12-v2";
+export const AGREEMENT_VERSION = "2026-12-v3";
 
 export const AGREEMENT_TITLE = "A3 Pallet Independent Sales Partner Agreement";
 
@@ -13,7 +13,7 @@ export const AGREEMENT_SECTIONS: { heading: string; body: string }[] = [
     },
     {
         heading: "2. Commission rates",
-        body: "For each customer you refer, you earn 30% commission on that customer's orders during the first 12 months from the customer's first order date, and 15% on that customer's orders after that, for as long as this agreement is in effect. Commission is calculated on the amount A3 Pallet designates as the commission base for each order (normally the invoiced order amount, excluding taxes, freight pass-through and refunds).",
+        body: "For each customer you refer, you earn commission equal to 30% of A3 Pallet's gross profit on that customer's orders during the first 12 months from the customer's first order date, and 15% of A3 Pallet's gross profit on that customer's orders after that, for as long as this agreement is in effect. \"Gross profit\" for an order means the amount the customer actually pays A3 Pallet for that order, excluding sales tax, minus A3 Pallet's cost of the order, including the cost of pallets, materials and labor, freight and delivery, and any discounts, credits, refunds or chargebacks. A3 Pallet calculates gross profit from its own records, and the gross profit used for each order is shown in your partner dashboard. Commission is not a percentage of the invoice total.",
     },
     {
         heading: "3. When commission is paid",

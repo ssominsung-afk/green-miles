@@ -15,7 +15,7 @@ export default async function PartnersHome() {
                     Refer warehouses, manufacturers and 3PLs to A3 Pallet and earn commission on every order they pay for.
                 </p>
                 <ul className="space-y-2 text-sm">
-                    <li><strong>30%</strong> commission on a customer&apos;s orders in their first year</li>
+                    <li><strong>30% of our gross profit</strong> on a customer&apos;s orders in their first year</li>
                     <li>Paid after the customer pays. Track every referral and payout here.</li>
                 </ul>
                 <p className="text-xs text-muted-foreground">

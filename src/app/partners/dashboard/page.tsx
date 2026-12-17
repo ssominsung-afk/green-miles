@@ -118,7 +118,7 @@ export default async function DashboardPage() {
                     ) : (
                         <table className="w-full text-sm">
                             <thead className="text-left text-muted-foreground">
-                                <tr><th className="py-2 pr-4">Order date</th><th className="pr-4">Customer</th><th className="pr-4">Order #</th><th className="pr-4 text-right">Amount</th><th className="pr-4 text-right">Rate</th><th className="pr-4 text-right">Commission</th><th className="pr-4">Status</th><th>Paid on</th></tr>
+                                <tr><th className="py-2 pr-4">Order date</th><th className="pr-4">Customer</th><th className="pr-4">Order #</th><th className="pr-4 text-right">Order amount</th><th className="pr-4 text-right">Gross profit</th><th className="pr-4 text-right">Rate</th><th className="pr-4 text-right">Commission</th><th className="pr-4">Status</th><th>Paid on</th></tr>
                             </thead>
                             <tbody>
                                 {[...commissions].sort((a, b) => b.orderDate.localeCompare(a.orderDate)).map((c) => (
@@ -127,6 +127,7 @@ export default async function DashboardPage() {
                                         <td className="pr-4 font-medium">{c.company}</td>
                                         <td className="pr-4">{c.orderNumber}</td>
                                         <td className="pr-4 text-right">{money(c.orderAmount)}</td>
+                                        <td className="pr-4 text-right">{money(c.grossProfit)}</td>
                                         <td className="pr-4 text-right">{pct(c.rate)}</td>
                                         <td className="pr-4 text-right font-semibold">{money(c.commission)}</td>
                                         <td className="pr-4">{c.status}</td>
