@@ -37,4 +37,4 @@ export const AGREEMENT_SECTIONS: { heading: string; body: string }[] = [
     },
 ];
 
-export const PAYOUT_METHODS = ["ACH direct deposit", "Check by mail", "Zelle"] as const;
+export const PAYOUT_METHODS = ["ACH direct deposit", "Zelle"] as const;

@@ -20,7 +20,6 @@ function fileToBase64(file: File): Promise<string> {
 
 const PAYOUT_HINT: Record<string, string> = {
     'ACH direct deposit': 'Do not enter bank numbers here. We will collect them securely after approval.',
-    'Check by mail': 'Mailing address for checks.',
     Zelle: 'Zelle email or phone number.',
 };
 
