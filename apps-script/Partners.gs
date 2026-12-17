@@ -12,10 +12,10 @@
  *                       Rate, Commission and Status are filled in automatically.
  *   Partner Settings  - commission rates and the lead protection period.
  *
- * Setup: Project Settings > Script properties > add PARTNER_API_SECRET
- *        (the same value as PARTNER_API_SECRET in Vercel), run setupPartnerTabs
- *        once, then Deploy > Web app (Execute as: Me, Who has access: Anyone)
- *        and put the /exec URL in Vercel as PARTNER_CRM_URL.
+ * Setup: run setupPartnerTabs once (creates the tabs and a PARTNER_API_SECRET
+ *        script property and logs it), then Deploy > Web app (Execute as: Me,
+ *        Who has access: Anyone). In Vercel set PARTNER_API_SECRET to the logged
+ *        secret and PARTNER_CRM_URL to the web app's /exec URL.
  * ===================================================================== */
 
 const PARTNER_CONFIG = {
@@ -452,8 +452,16 @@ function recalcCommissions(ss, settings) {
   });
 }
 
-/** Run once from the editor to create the partner tabs. Also handy to recalc by hand. */
+/**
+ * Run once from the editor: creates the partner tabs and, if missing, a random
+ * PARTNER_API_SECRET script property. Copy the logged secret into Vercel.
+ */
 function setupPartnerTabs() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty("PARTNER_API_SECRET")) {
+    props.setProperty("PARTNER_API_SECRET", Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, ""));
+  }
+  console.log("PARTNER_API_SECRET: " + props.getProperty("PARTNER_API_SECRET"));
   const ss = SpreadsheetApp.openById(PARTNER_CONFIG.SPREADSHEET_ID);
   ensureSheet(ss, PARTNER_TABS.PARTNERS, PARTNER_COLS);
   ensureSheet(ss, PARTNER_TABS.REFERRALS, REFERRAL_COLS);
