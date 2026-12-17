@@ -1,9 +1,8 @@
 // Server-only: talks to the Apps Script web app with the partner secret.
 // Never import this from a client component.
 
-const CRM_URL =
-    process.env.PARTNER_CRM_URL ||
-    "https://script.google.com/macros/s/AKfycbwyr6SafCR9fkeCFBhvcgkq17B5g23HPF8PBd2ZNWjkAYKIumlMWwqvSluj-VqZCzeF/exec";
+// The partner Apps Script web app (apps-script/Partners.gs), separate from lead intake.
+const CRM_URL = process.env.PARTNER_CRM_URL;
 
 export class PartnerApiError extends Error {}
 
@@ -12,7 +11,7 @@ export async function callPartnerApi<T = Record<string, unknown>>(
     payload: Record<string, unknown> = {}
 ): Promise<T & { success: boolean; error?: string }> {
     const secret = process.env.PARTNER_API_SECRET;
-    if (!secret) throw new PartnerApiError("PARTNER_API_SECRET is not configured");
+    if (!secret || !CRM_URL) throw new PartnerApiError("PARTNER_API_SECRET / PARTNER_CRM_URL are not configured");
 
     const res = await fetch(CRM_URL, {
         method: "POST",

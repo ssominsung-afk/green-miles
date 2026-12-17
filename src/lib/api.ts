@@ -25,6 +25,18 @@ async function handleResponse(response: Response) {
     return result;
 }
 
+// Credit the partner whose link the visitor came through (best effort, never blocks the quote).
+function creditPartnerReferral(data: { company?: string; name?: string; email?: string; phone?: string }) {
+    const ref = getPartnerRef();
+    if (!ref) return;
+    fetch("/api/partners/link-referral", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ref, company: data.company, name: data.name, email: data.email, phone: data.phone }),
+        keepalive: true,
+    }).catch(() => {});
+}
+
 export async function submitOrder(data: OrderRequestData) {
     if (!CRM_URL) throw new Error("CRM URL is not configured");
 
@@ -44,7 +56,9 @@ export async function submitOrder(data: OrderRequestData) {
         body: JSON.stringify(payload),
     });
 
-    return handleResponse(response);
+    const result = await handleResponse(response);
+    creditPartnerReferral(data);
+    return result;
 }
 
 export async function submitCustomRequest(data: CustomRequestData) {
@@ -66,5 +80,7 @@ export async function submitCustomRequest(data: CustomRequestData) {
         body: JSON.stringify(payload),
     });
 
-    return handleResponse(response);
+    const result = await handleResponse(response);
+    creditPartnerReferral(data);
+    return result;
 }
