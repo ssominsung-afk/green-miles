@@ -40,7 +40,7 @@ export default function Footer() {
                             <li><Link href="/blog">Blog</Link></li>
                             <li><Link href="/shipping">Shipping & Delivery</Link></li>
                             <li><Link href="/custom">Custom Specs</Link></li>
-                            <li><Link href="/partners">Sales Partners</Link></li>
+                            <li><Link href="/partners">Partner Login / Become a Partner</Link></li>
                         </ul>
                     </div>
 

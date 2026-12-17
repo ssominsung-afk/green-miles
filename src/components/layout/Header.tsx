@@ -34,6 +34,9 @@ export default function Header() {
                 </nav>
 
                 <div className="hidden md:flex items-center gap-4">
+                    <Link href="/partners" className="text-xs text-foreground/60 hover:text-foreground/80 transition-colors">
+                        Partner Login
+                    </Link>
                     <Link href="/custom">
                         <Button variant="default" size="sm" className="font-bold">
                             Get a Custom Quote
@@ -67,6 +70,7 @@ export default function Header() {
                             <hr className="my-2" />
                             <Link href="/custom" className="text-sm font-bold text-primary">Get a Custom Quote</Link>
                             <Link href="/pallets" className="text-sm font-medium">Standard Pricing</Link>
+                            <Link href="/partners" className="text-sm text-muted-foreground">Partner Login</Link>
                         </nav>
                     </SheetContent>
                 </Sheet>
