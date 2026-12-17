@@ -40,7 +40,6 @@ export default function Footer() {
                             <li><Link href="/blog">Blog</Link></li>
                             <li><Link href="/shipping">Shipping & Delivery</Link></li>
                             <li><Link href="/custom">Custom Specs</Link></li>
-                            <li><Link href="/partners">Sales Partners</Link></li>
                         </ul>
                     </div>
 
@@ -64,6 +63,11 @@ export default function Footer() {
                                 </a>
                             </li>
                             <li className="text-xs">Atlanta-based. Serving the Southeast.</li>
+                            <li className="pt-2">
+                                <Link href="/partners" className="text-xs text-muted-foreground/60 hover:text-muted-foreground">
+                                    Partner Login
+                                </Link>
+                            </li>
                         </ul>
                     </div>
 

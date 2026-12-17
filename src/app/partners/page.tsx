@@ -15,10 +15,12 @@ export default async function PartnersHome() {
                     Refer warehouses, manufacturers and 3PLs to A3 Pallet and earn commission on every order they pay for.
                 </p>
                 <ul className="space-y-2 text-sm">
-                    <li><strong>30%</strong> commission on a customer&apos;s orders in their first 12 months</li>
-                    <li><strong>15%</strong> on that customer&apos;s orders after the first year</li>
+                    <li><strong>30%</strong> commission on a customer&apos;s orders in their first year</li>
                     <li>Paid after the customer pays. Track every referral and payout here.</li>
                 </ul>
+                <p className="text-xs text-muted-foreground">
+                    Full commission terms are in the <Link href="/partners/agreement" className="underline">partner agreement</Link>.
+                </p>
                 <p className="text-sm text-muted-foreground">
                     New partner? <Link href="/partners/signup" className="text-primary font-semibold hover:underline">Apply here</Link>
                     {' '}· <Link href="/partners/agreement" className="hover:underline">Read the partner agreement</Link>
