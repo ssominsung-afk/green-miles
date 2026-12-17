@@ -33,7 +33,8 @@ const PARTNER_TABS = {
 const PARTNER_COLS = [
   "Partner Code", "Name", "Email", "Phone", "Company", "Status",
   "Signed Up", "W-9 Received", "W-9 File", "Agreement Version", "Agreement Signed Name",
-  "Agreement Accepted At", "Payout Method", "Payout Details", "Admin Notes", "Password Hash"
+  "Agreement Accepted At", "Payout Method", "Payout Details", "Admin Notes", "Password Hash",
+  "Current Employer", "Agreement IP"
 ];
 
 const PARTNER_W9_FOLDER_NAME = "Partner W-9s";
@@ -208,7 +209,9 @@ function partnerSignup(ss, data) {
       "Agreement Accepted At": data.agreementVersion ? new Date() : "",
       "Payout Method": data.payoutMethod || "",
       "Payout Details": data.payoutDetails || "",
-      "Password Hash": data.passwordHash
+      "Password Hash": data.passwordHash,
+      "Current Employer": data.employer || "",
+      "Agreement IP": data.signerIp || ""
     });
 
     try {
@@ -217,7 +220,8 @@ function partnerSignup(ss, data) {
         subject: "[Partner Sign-up] " + data.name + " (" + code + ")",
         body: "New sales partner sign-up waiting for approval.\n\n" +
           "Name: " + data.name + "\nEmail: " + email + "\nPhone: " + (data.phone || "") +
-          "\nCompany: " + (data.company || "") + "\nPartner Code: " + code +
+          "\nCompany: " + (data.company || "") + "\nCurrent employer: " + (data.employer || "") +
+          "\nPartner Code: " + code +
           "\n\nW-9: " + (w9Link || "not uploaded") +
           "\nAgreement: " + (data.agreementVersion || "-") + " signed as \"" + (data.signature || "") + "\"" +
           "\nPayout: " + (data.payoutMethod || "-") +

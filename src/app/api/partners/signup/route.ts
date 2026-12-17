@@ -12,6 +12,7 @@ const schema = z.object({
     email: z.string().trim().email().max(120),
     phone: z.string().trim().min(7).max(30),
     company: z.string().trim().max(120).optional().default(""),
+    employer: z.string().trim().min(2, "Current employer is required (enter \"Self-employed\" if none)").max(120),
     password: z.string().min(8).max(200),
     payoutMethod: z.enum(PAYOUT_METHODS),
     payoutDetails: z.string().trim().max(300).optional().default(""),
@@ -50,6 +51,7 @@ export async function POST(req: Request) {
             ...rest,
             email: rest.email.toLowerCase(),
             passwordHash: await hashPassword(password),
+            signerIp: (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || req.headers.get("x-real-ip") || "",
         });
         if (!result.success) {
             return NextResponse.json({ success: false, error: result.error || "Sign-up failed." }, { status: 400 });

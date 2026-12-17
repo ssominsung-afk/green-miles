@@ -56,6 +56,7 @@ export function SignupForm() {
                     email: form.get('email'),
                     phone: form.get('phone'),
                     company: form.get('company') || '',
+                    employer: form.get('employer'),
                     password: form.get('password'),
                     payoutMethod,
                     payoutDetails: form.get('payoutDetails') || '',
@@ -94,7 +95,8 @@ export function SignupForm() {
             <fieldset className="grid gap-4 sm:grid-cols-2">
                 <legend className="font-semibold mb-2 sm:col-span-2">Your details</legend>
                 <Field id="name" label="Full legal name (as on your W-9)" required />
-                <Field id="company" label="Business name (optional)" />
+                <Field id="company" label="Your business name (optional)" />
+                <Field id="employer" label="Current employer (or &quot;Self-employed&quot;)" required />
                 <Field id="email" label="Email" type="email" required autoComplete="email" />
                 <Field id="phone" label="Phone" type="tel" required autoComplete="tel" />
                 <Field id="password" label="Password (8+ characters)" type="password" required minLength={8} autoComplete="new-password" />
@@ -133,7 +135,7 @@ export function SignupForm() {
                 <legend className="font-semibold mb-2">Agreement</legend>
                 <label className="flex items-start gap-2 text-sm">
                     <input type="checkbox" name="agree" required className="mt-1" />
-                    I have read and agree to the Independent Sales Partner Agreement above, and I understand I am an independent contractor.
+                    I have read and agree to the Independent Sales Partner Agreement above, including the conflicts of interest section, and I understand I am an independent contractor.
                 </label>
                 <Field id="signature" label="Type your full legal name to sign" required />
             </fieldset>
