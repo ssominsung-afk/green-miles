@@ -50,6 +50,7 @@ export async function POST(req: Request) {
             ...rest,
             email: rest.email.toLowerCase(),
             passwordHash: await hashPassword(password),
+            signerIp: (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || req.headers.get("x-real-ip") || "",
         });
         if (!result.success) {
             return NextResponse.json({ success: false, error: result.error || "Sign-up failed." }, { status: 400 });

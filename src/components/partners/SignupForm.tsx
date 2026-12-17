@@ -133,7 +133,7 @@ export function SignupForm() {
                 <legend className="font-semibold mb-2">Agreement</legend>
                 <label className="flex items-start gap-2 text-sm">
                     <input type="checkbox" name="agree" required className="mt-1" />
-                    I have read and agree to the Independent Sales Partner Agreement above, and I understand I am an independent contractor.
+                    I have read and agree to the Independent Sales Partner Agreement above, including the conflicts of interest section, and I understand I am an independent contractor.
                 </label>
                 <Field id="signature" label="Type your full legal name to sign" required />
             </fieldset>
