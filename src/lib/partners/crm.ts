@@ -54,6 +54,7 @@ export type Commission = {
     orderNumber: string;
     orderDate: string;
     orderAmount: number | null;
+    grossProfit: number | null;
     rate: number | null;
     commission: number | null;
     status: string;

@@ -46,9 +46,12 @@ const REFERRAL_COLS = [
 
 const COMMISSION_COLS = [
   "Commission ID", "Partner Code", "Customer Company", "Invoice / Order #", "Order Date",
-  "Order Amount", "Commission Base", "Customer Paid Date", "Rate Override",
+  "Order Amount", "Gross Profit", "Customer Paid Date", "Rate Override",
   "Rate", "Commission", "Status", "Commission Paid Date", "Notes"
 ];
+
+// Old header -> renamed on existing tabs the next time the tab is read.
+const RENAMED_HEADERS = { "Gross Profit": "Commission Base" };
 
 const SETTING_DEFAULTS = [
   ["first_period_rate", 0.30, "Rate during the customer's first period (0.30 = 30%)"],
@@ -289,6 +292,7 @@ function partnerDashboard(ss, data) {
         orderNumber: String(r["Invoice / Order #"]),
         orderDate: toIso(r["Order Date"]),
         orderAmount: toNumber(r["Order Amount"]),
+        grossProfit: toNumber(r["Gross Profit"]),
         rate: toRate(r["Rate"]),
         commission: toNumber(r["Commission"]),
         status: String(r["Status"]),
@@ -401,7 +405,9 @@ function recordLinkReferral(ss, data) {
  * Fills Rate, Commission and Status on the Commissions tab.
  * Rate: first_period_rate while the order date is within first_period_days of the
  * customer's first order (per partner + customer), after_rate afterwards.
- * Rate Override wins when filled. Commission = (Commission Base or Order Amount) x Rate.
+ * Rate Override wins when filled. Commission = Gross Profit x Rate.
+ * Gross Profit is filled in by A3 (amount paid excl. tax, minus cost of goods, freight/delivery,
+ * discounts and refunds). Until it is filled, Commission stays blank.
  */
 function recalcCommissions(ss, settings) {
   settings = settings || readSettings(ss);
@@ -434,11 +440,12 @@ function recalcCommissions(ss, settings) {
       const days = (orderDate - firstOrder[k]) / 86400000;
       rate = days < settings.firstDays ? settings.firstRate : settings.afterRate;
     }
-    const base = toNumber(r["Commission Base"]) !== null ? toNumber(r["Commission Base"]) : toNumber(r["Order Amount"]);
-    const commission = rate !== null && base !== null ? Math.round(base * rate * 100) / 100 : "";
+    const profit = toNumber(r["Gross Profit"]);
+    const commission = rate !== null && profit !== null ? Math.round(Math.max(profit, 0) * rate * 100) / 100 : "";
 
     let status = "Pending - awaiting customer payment";
     if (r["Commission Paid Date"]) status = "Paid";
+    else if (r["Customer Paid Date"] && commission === "") status = "Pending - profit being calculated";
     else if (r["Customer Paid Date"]) status = "Payable";
 
     if (rate !== null && toRate(r["Rate"]) !== rate) tab.sheet.getRange(r._row, col["Rate"]).setValue(rate).setNumberFormat("0%");
@@ -511,7 +518,8 @@ function ensureSheet(ss, tabName, headers) {
     const lastCol = Math.max(sheet.getLastColumn(), 1);
     const existing = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
     headers.forEach(function (h, i) {
-      if (!existing[i]) sheet.getRange(1, i + 1).setValue(h).setFontWeight("bold");
+      const renamedFrom = RENAMED_HEADERS[h];
+      if (!existing[i] || (renamedFrom && existing[i] === renamedFrom)) sheet.getRange(1, i + 1).setValue(h).setFontWeight("bold");
     });
   }
   return sheet;
