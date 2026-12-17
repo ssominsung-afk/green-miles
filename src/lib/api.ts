@@ -1,4 +1,5 @@
 import { OrderRequestData, CustomRequestData } from './types';
+import { getPartnerRef } from '@/components/analytics/PartnerRefTracker';
 
 // Apps Script Web App URL (Simon's Account)
 const CRM_URL = "https://script.google.com/macros/s/AKfycbwyr6SafCR9fkeCFBhvcgkq17B5g23HPF8PBd2ZNWjkAYKIumlMWwqvSluj-VqZCzeF/exec";
@@ -30,6 +31,7 @@ export async function submitOrder(data: OrderRequestData) {
     const payload = {
         ...data,
         type: "standard_order",
+        ref: getPartnerRef(),
         timestamp: new Date().toISOString(),
         token: CRM_TOKEN
     };
@@ -51,6 +53,7 @@ export async function submitCustomRequest(data: CustomRequestData) {
     const payload = {
         ...data,
         type: "custom_quote",
+        ref: getPartnerRef(),
         timestamp: new Date().toISOString(),
         token: CRM_TOKEN
     };
